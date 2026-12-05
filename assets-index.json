@@ -1,0 +1,319 @@
+{
+  "entries": [
+    {
+      "path": ".internal",
+      "type": "directory"
+    },
+    {
+      "path": ".internal/favicon.png",
+      "type": "file",
+      "size": 39478
+    },
+    {
+      "path": ".internal/icons",
+      "type": "directory"
+    },
+    {
+      "path": ".internal/icons/artfight.svg",
+      "type": "file",
+      "size": 5717
+    },
+    {
+      "path": ".internal/icons/cara.svg",
+      "type": "file",
+      "size": 1023
+    },
+    {
+      "path": ".internal/icons/deviantart.svg",
+      "type": "file",
+      "size": 277
+    },
+    {
+      "path": ".internal/icons/discord.svg",
+      "type": "file",
+      "size": 731
+    },
+    {
+      "path": ".internal/icons/furaffinity.svg",
+      "type": "file",
+      "size": 11900
+    },
+    {
+      "path": ".internal/icons/github.svg",
+      "type": "file",
+      "size": 1370
+    },
+    {
+      "path": ".internal/icons/magma.svg",
+      "type": "file",
+      "size": 558
+    },
+    {
+      "path": ".internal/icons/mail.svg",
+      "type": "file",
+      "size": 320
+    },
+    {
+      "path": ".internal/icons/modrinth.svg",
+      "type": "file",
+      "size": 1025
+    },
+    {
+      "path": ".internal/icons/newgrounds.svg",
+      "type": "file",
+      "size": 1129
+    },
+    {
+      "path": ".internal/icons/pronounspage.svg",
+      "type": "file",
+      "size": 784
+    },
+    {
+      "path": ".internal/icons/roblox.svg",
+      "type": "file",
+      "size": 206
+    },
+    {
+      "path": ".internal/icons/spotify.svg",
+      "type": "file",
+      "size": 1339
+    },
+    {
+      "path": ".internal/icons/steam.svg",
+      "type": "file",
+      "size": 1141
+    },
+    {
+      "path": ".internal/icons/toyhouse.svg",
+      "type": "file",
+      "size": 2520
+    },
+    {
+      "path": ".internal/icons/tumblr.svg",
+      "type": "file",
+      "size": 548
+    },
+    {
+      "path": ".internal/icons/twitter.svg",
+      "type": "file",
+      "size": 748
+    },
+    {
+      "path": ".internal/icons/ui",
+      "type": "directory"
+    },
+    {
+      "path": ".internal/icons/ui/file-code.svg",
+      "type": "file",
+      "size": 1570
+    },
+    {
+      "path": ".internal/icons/ui/file-empty.svg",
+      "type": "file",
+      "size": 645
+    },
+    {
+      "path": ".internal/icons/ui/file-excel.svg",
+      "type": "file",
+      "size": 1171
+    },
+    {
+      "path": ".internal/icons/ui/file-exe.svg",
+      "type": "file",
+      "size": 2503
+    },
+    {
+      "path": ".internal/icons/ui/file-font.svg",
+      "type": "file",
+      "size": 1269
+    },
+    {
+      "path": ".internal/icons/ui/file-illustrator.svg",
+      "type": "file",
+      "size": 1008
+    },
+    {
+      "path": ".internal/icons/ui/file-indesign.svg",
+      "type": "file",
+      "size": 874
+    },
+    {
+      "path": ".internal/icons/ui/file-link.svg",
+      "type": "file",
+      "size": 3025
+    },
+    {
+      "path": ".internal/icons/ui/file-note.svg",
+      "type": "file",
+      "size": 1694
+    },
+    {
+      "path": ".internal/icons/ui/file-pdf.svg",
+      "type": "file",
+      "size": 1969
+    },
+    {
+      "path": ".internal/icons/ui/file-photoshop.svg",
+      "type": "file",
+      "size": 1299
+    },
+    {
+      "path": ".internal/icons/ui/file-picture.svg",
+      "type": "file",
+      "size": 1042
+    },
+    {
+      "path": ".internal/icons/ui/file-powerpoint.svg",
+      "type": "file",
+      "size": 1066
+    },
+    {
+      "path": ".internal/icons/ui/file-premiere.svg",
+      "type": "file",
+      "size": 1093
+    },
+    {
+      "path": ".internal/icons/ui/file-sound.svg",
+      "type": "file",
+      "size": 1527
+    },
+    {
+      "path": ".internal/icons/ui/file-text.svg",
+      "type": "file",
+      "size": 776
+    },
+    {
+      "path": ".internal/icons/ui/file-video.svg",
+      "type": "file",
+      "size": 2919
+    },
+    {
+      "path": ".internal/icons/ui/file-word.svg",
+      "type": "file",
+      "size": 1022
+    },
+    {
+      "path": ".internal/icons/ui/file-zip.svg",
+      "type": "file",
+      "size": 1852
+    },
+    {
+      "path": ".internal/icons/ui/folder-document.svg",
+      "type": "file",
+      "size": 2075
+    },
+    {
+      "path": ".internal/icons/ui/folder-house.svg",
+      "type": "file",
+      "size": 1001
+    },
+    {
+      "path": ".internal/icons/ui/folder-music.svg",
+      "type": "file",
+      "size": 1933
+    },
+    {
+      "path": ".internal/icons/ui/folder-picture.svg",
+      "type": "file",
+      "size": 1657
+    },
+    {
+      "path": ".internal/icons/ui/folder-video.svg",
+      "type": "file",
+      "size": 3546
+    },
+    {
+      "path": ".internal/icons/ui/folder.svg",
+      "type": "file",
+      "size": 841
+    },
+    {
+      "path": ".internal/icons/unvale.svg",
+      "type": "file",
+      "size": 776
+    },
+    {
+      "path": ".internal/icons/upright.svg",
+      "type": "file",
+      "size": 529
+    },
+    {
+      "path": ".internal/icons/x.svg",
+      "type": "file",
+      "size": 253
+    },
+    {
+      "path": ".internal/icons/youtube.svg",
+      "type": "file",
+      "size": 535
+    },
+    {
+      "path": ".internal/pagedoll.png",
+      "type": "file",
+      "size": 3215
+    },
+    {
+      "path": ".internal/pattern",
+      "type": "directory"
+    },
+    {
+      "path": ".internal/pattern/bottom-left.png",
+      "type": "file",
+      "size": 7959
+    },
+    {
+      "path": ".internal/pattern/bottom-right.png",
+      "type": "file",
+      "size": 11704
+    },
+    {
+      "path": ".internal/pattern/top-left.png",
+      "type": "file",
+      "size": 6111
+    },
+    {
+      "path": ".internal/pattern/top-right.png",
+      "type": "file",
+      "size": 7040
+    },
+    {
+      "path": ".internal/signature_supertiny.png",
+      "type": "file",
+      "size": 3903
+    },
+    {
+      "path": "gif",
+      "type": "directory"
+    },
+    {
+      "path": "jpeg",
+      "type": "directory"
+    },
+    {
+      "path": "mp3",
+      "type": "directory"
+    },
+    {
+      "path": "ogg",
+      "type": "directory"
+    },
+    {
+      "path": "ogg/YIPPEE.ogg",
+      "type": "file",
+      "size": 20466
+    },
+    {
+      "path": "png",
+      "type": "directory"
+    },
+    {
+      "path": "png/template-cover-image.png",
+      "type": "file",
+      "size": 39478
+    },
+    {
+      "path": "webp",
+      "type": "directory"
+    }
+  ]
+}

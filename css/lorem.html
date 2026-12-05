@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en" class="layout-default font-system density-normal size-16 radius-normal section-card ls-normal">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lorem Ipsum — Style Preview</title>
+  <link id="theme-css" rel="stylesheet" href="ammonite.css">
+  <link id="gfonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Lora:ital,wght@0,400;0,700;1,400&family=Nunito:wght@400;600;700&family=Source+Code+Pro:wght@400;600&display=swap">
+  <style>
+    html.layout-default  .content-inner { max-width: 880px; }
+    html.layout-narrow   .content-inner { max-width: 600px; }
+    html.layout-wide     .content-inner { max-width: 1140px; }
+    html.layout-full     .content-inner { max-width: none; }
+    html.layout-twocol   .content-inner { max-width: 1280px; }
+    html.layout-twocol   .sections-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.1rem;
+      align-items: start;
+    }
+
+    html.font-system body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; }
+    html.font-inter  body { font-family: 'Inter', sans-serif; }
+    html.font-serif  body { font-family: 'Lora', Georgia, Palatino, serif; }
+    html.font-serif  h1,html.font-serif h2,html.font-serif h3,html.font-serif h4 { font-family: 'Lora', Georgia, serif; }
+    html.font-nunito body { font-family: 'Nunito', sans-serif; }
+    html.font-mono   body { font-family: 'Source Code Pro', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    html.font-mono   h1,html.font-mono h2,html.font-mono h3,html.font-mono h4 { font-family: 'Source Code Pro', ui-monospace, monospace; }
+
+    html.size-13 { font-size: 13px; }
+    html.size-15 { font-size: 15px; }
+    html.size-16 { font-size: 16px; }
+    html.size-18 { font-size: 18px; }
+    html.size-20 { font-size: 20px; }
+
+    html.density-compact  body { line-height: 1.45; }
+    html.density-compact  p    { margin-bottom: .45rem; }
+    html.density-compact  h2   { margin-top: 1rem; margin-bottom: .35rem; }
+    html.density-compact  h3   { margin-top: .8rem; }
+    html.density-compact  .doc-section { padding: .9rem 1.1rem; margin-bottom: .6rem; }
+
+    html.density-normal   body { line-height: 1.7; }
+    html.density-normal   p    { margin-bottom: 1rem; }
+
+    html.density-spacious body { line-height: 2.05; }
+    html.density-spacious p    { margin-bottom: 1.6rem; }
+    html.density-spacious h2   { margin-top: 2.8rem; margin-bottom: .8rem; }
+    html.density-spacious h3   { margin-top: 2rem; margin-bottom: .6rem; }
+    html.density-spacious .doc-section { padding: 2.5rem 2.75rem; margin-bottom: 2rem; }
+
+    html.radius-sharp  { --radius: 0px; --radius-sm: 0px; }
+    html.radius-normal { --radius: 8px; --radius-sm: 4px; }
+    html.radius-round  { --radius: 18px; --radius-sm: 9px; }
+
+    html.section-flat .doc-section {
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      padding-left: 0;
+      padding-right: 0;
+    }
+    html.section-ruled .doc-section {
+      background: transparent;
+      border: none;
+      border-top: 3px solid var(--brand-primary);
+      border-radius: 0;
+      box-shadow: none;
+      padding-left: 0;
+      padding-right: 0;
+    }
+    html.section-ruled .doc-section h2 { border-bottom: none; padding-bottom: 0; }
+    html.section-outlined .doc-section {
+      background: transparent;
+      border: 2px solid var(--brand-primary);
+      box-shadow: none;
+    }
+    html.section-ghost .doc-section {
+      background: var(--bg-inline);
+      border: none;
+      box-shadow: none;
+    }
+
+    html.ls-tight  body { letter-spacing: -.025em; }
+    html.ls-tight  h1,html.ls-tight h2 { letter-spacing: -.04em; }
+    html.ls-normal body { letter-spacing: 0; }
+    html.ls-wide   body { letter-spacing: .03em; }
+    html.ls-wide   h1  { letter-spacing: .06em; }
+    html.ls-wide   h2  { letter-spacing: .05em; }
+
+    .ctrl-toggle {
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm, 4px);
+      color: var(--text-primary);
+      cursor: pointer;
+      font-size: 1rem;
+      padding: 4px 10px;
+      margin-left: auto;
+      transition: border-color .15s, background .15s;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .ctrl-toggle:hover,
+    .ctrl-toggle.open { border-color: var(--brand-primary); background: var(--brand-light); }
+
+    .ctrl-panel {
+      position: fixed;
+      top: var(--header-h, 58px);
+      right: 0;
+      width: 272px;
+      height: calc(100vh - var(--header-h, 58px));
+      background: var(--bg-surface);
+      border-left: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+      z-index: 300;
+      overflow-y: auto;
+      padding: .85rem 1rem 3rem;
+      transform: translateX(100%);
+      transition: transform .22s cubic-bezier(.4,0,.2,1);
+      scrollbar-width: thin;
+      scrollbar-color: var(--border) transparent;
+    }
+    .ctrl-panel.open { transform: translateX(0); }
+
+    .ctrl-panel-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.25);
+      z-index: 290;
+    }
+    .ctrl-panel-backdrop.open { display: block; }
+
+    .ctrl-group { margin-bottom: .6rem; }
+    .ctrl-group-title {
+      font-size: .65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .09em;
+      color: var(--text-muted);
+      margin-bottom: .4rem;
+      padding-bottom: .25rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ctrl-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .3rem;
+    }
+    .ctrl-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: .2rem;
+      background: var(--bg-inline);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm, 4px);
+      padding: .22rem .6rem;
+      font-size: .75rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: border-color .12s, color .12s, background .12s;
+      font-family: inherit;
+      line-height: 1.3;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .ctrl-chip:hover { border-color: var(--brand-primary); color: var(--brand-primary); }
+    .ctrl-chip.active {
+      border-color: var(--brand-primary);
+      background: var(--brand-light);
+      color: var(--brand-primary);
+      font-weight: 700;
+    }
+
+    .ctrl-select {
+      width: 100%;
+      background: var(--bg-inline);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm, 4px);
+      color: var(--text-primary);
+      font-size: .82rem;
+      padding: .3rem .55rem;
+      cursor: pointer;
+      font-family: inherit;
+      outline: none;
+    }
+    .ctrl-select:focus { border-color: var(--brand-primary); }
+
+    .ctrl-divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: .75rem 0;
+    }
+
+    .preview-badge {
+      display: inline-block;
+      background: var(--brand-light, rgba(118,255,141,.15));
+      color: var(--brand-primary);
+      border: 1px solid var(--brand-primary);
+      border-radius: 99px;
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      padding: .12rem .65rem;
+      vertical-align: middle;
+    }
+
+    .color-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      font-size: .82rem;
+      color: var(--text-muted);
+      font-family: ui-monospace, SFMono-Regular, monospace;
+    }
+    .color-chip-dot {
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .palette-row { display: flex; flex-wrap: wrap; gap: .5rem; margin: .75rem 0; }
+    .palette-swatch {
+      width: 48px; height: 48px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .type-scale-row {
+      display: flex;
+      align-items: baseline;
+      gap: 1rem;
+      margin: .5rem 0;
+      border-bottom: 1px dashed var(--border);
+      padding-bottom: .5rem;
+    }
+    .type-scale-label {
+      font-size: .7rem;
+      color: var(--text-muted);
+      font-family: ui-monospace, SFMono-Regular, monospace;
+      min-width: 84px;
+      flex-shrink: 0;
+    }
+    kbd {
+      display: inline-block;
+      background: var(--bg-inline);
+      border: 1px solid var(--border);
+      border-bottom-width: 2px;
+      border-radius: 4px;
+      padding: .1em .45em;
+      font-family: ui-monospace, SFMono-Regular, monospace;
+      font-size: .82em;
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      padding: .5rem 1.1rem;
+      border-radius: var(--radius, 8px);
+      font-size: .875rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: opacity .15s, transform .1s;
+      font-family: inherit;
+      line-height: 1.4;
+    }
+    .btn:hover { opacity: .85; transform: translateY(-1px); }
+    .btn-primary   { background: var(--brand-primary); color: #000; }
+    .btn-secondary { background: var(--bg-inline); color: var(--text-primary); border: 1px solid var(--border); }
+    .btn-ghost     { background: transparent; color: var(--brand-primary); border: 1px solid var(--brand-primary); }
+    .btn-danger    { background: #ef4444; color: #fff; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: .6rem; margin: .75rem 0; }
+
+    .form-group { display: flex; flex-direction: column; gap: .3rem; margin-bottom: .9rem; }
+    .form-label { font-size: .82rem; font-weight: 600; color: var(--text-secondary); }
+    .form-input {
+      background: var(--bg-inline);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      font-size: .9rem;
+      padding: .4rem .75rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color .15s;
+      width: 100%;
+      max-width: 380px;
+    }
+    .form-input:focus { border-color: var(--brand-primary); }
+    .form-input::placeholder { color: var(--text-muted); }
+    .form-hint { font-size: .75rem; color: var(--text-muted); }
+
+    .badge {
+      display: inline-block;
+      padding: .15em .6em;
+      border-radius: 99px;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+    .badge-brand    { background: var(--brand-light); color: var(--brand-primary); border: 1px solid var(--brand-primary); }
+    .badge-muted    { background: var(--bg-inline); color: var(--text-muted); }
+    .badge-success  { background: var(--bg-tip); color: #10b981; }
+    .badge-warn     { background: var(--bg-warn); color: #f59e0b; }
+    .badge-danger   { background: var(--bg-danger); color: #ef4444; }
+    .badge-info     { background: var(--bg-note); color: #3b82f6; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: .5rem; margin: .75rem 0; }
+
+    .progress-bar-wrap {
+      background: var(--bg-inline);
+      border-radius: 99px;
+      height: 10px;
+      overflow: hidden;
+      margin: .35rem 0;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--brand-primary);
+      border-radius: 99px;
+      transition: width .4s ease;
+    }
+
+    .avatar {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      font-weight: 700;
+      color: #000;
+      background: var(--brand-primary);
+      flex-shrink: 0;
+    }
+    .avatar-lg { width: 52px; height: 52px; font-size: 1.2rem; }
+    .avatar-md { width: 36px; height: 36px; font-size: .85rem; }
+    .avatar-sm { width: 26px; height: 26px; font-size: .7rem; }
+    .avatar-group { display: flex; gap: .3rem; align-items: center; margin: .5rem 0; }
+
+    .divider-label {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      color: var(--text-muted);
+      font-size: .78rem;
+      margin: 1.25rem 0;
+    }
+    .divider-label::before,.divider-label::after {
+      content: '';
+      flex: 1;
+      border-top: 1px solid var(--border);
+    }
+
+    pre {
+      background: var(--bg-inline);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.25rem;
+      overflow-x: auto;
+      font-size: .875rem;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      margin: .75rem 0;
+    }
+    pre code { background: none; padding: 0; font-size: inherit; color: inherit; }
+
+    .stat-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.1rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: .2rem;
+    }
+    .stat-value  { font-size: 1.75rem; font-weight: 800; color: var(--brand-primary); line-height: 1; }
+    .stat-label  { font-size: .78rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: .05em; }
+    .stat-delta  { font-size: .8rem; color: #10b981; font-weight: 600; }
+    .stat-grid   { display: grid; grid-template-columns: repeat(auto-fit,minmax(140px,1fr)); gap: .85rem; margin: .75rem 0; }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-inline);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: .2rem .6rem;
+      font-size: .78rem;
+      color: var(--text-secondary);
+      cursor: default;
+    }
+    .tag:hover { border-color: var(--brand-primary); color: var(--brand-primary); }
+    .tag-row { display: flex; flex-wrap: wrap; gap: .4rem; margin: .6rem 0; }
+
+    .sidebar, .sidebar-backdrop { display: none !important; }
+
+    @media (min-width: 900px) {
+      body.panel-open .content { padding-right: calc(272px + 2.5rem); }
+    }
+
+    @media (max-width: 900px) {
+      html.layout-twocol .sections-wrap { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-logo" href="/style/lorem.html">Style Previewer</a>
+    <button class="ctrl-toggle" id="ctrl-toggle" title="Layout &amp; typography options">Options</button>
+  </header>
+
+  <div class="ctrl-panel-backdrop" id="ctrl-backdrop"></div>
+  <div class="ctrl-panel" id="ctrl-panel">
+
+    <div class="ctrl-group">
+      <div class="ctrl-group-title">Theme</div>
+      <select class="ctrl-select" id="theme-select">
+        <option value="ammonite">Ammonite.css</option>
+        <option value="ocean">Ocean.css</option>
+        <option value="twilight">Twilight.css</option>
+        <option value="ember">Ember.css</option>
+        <option value="rose">Rose.css</option>
+        <option value="slate">Slate.css</option>
+        <option value="midnight">Midnight.css</option>
+        <option value="dawn">Dawn.css</option>
+        <option value="paper">Paper.css</option>
+        <option value="forest">Forest.css</option>
+        <option value="arctic">Arctic.css</option>
+        <option value="copper">Copper.css</option>
+        <option value="void">Void.css</option>
+        <option value="sakura">Sakura.css</option>
+      </select>
+    </div>
+
+    <hr class="ctrl-divider">
+
+    <div class="ctrl-group">
+      <div class="ctrl-group-title">Layout</div>
+      <div class="ctrl-chips" id="ctrl-layout">
+        <button class="ctrl-chip active" data-val="layout-default">Default</button>
+        <button class="ctrl-chip" data-val="layout-narrow">Narrow</button>
+        <button class="ctrl-chip" data-val="layout-wide">Wide</button>
+        <button class="ctrl-chip" data-val="layout-full">Full</button>
+        <button class="ctrl-chip" data-val="layout-twocol">2-Col</button>
+      </div>
+    </div>
+
+    <div class="ctrl-group">
+      <div class="ctrl-group-title">Font Family</div>
+      <div class="ctrl-chips" id="ctrl-font">
+        <button class="ctrl-chip active" data-val="font-system">System</button>
+        <button class="ctrl-chip" data-val="font-inter">Inter</button>
+        <button class="ctrl-chip" data-val="font-serif">Lora</button>
+        <button class="ctrl-chip" data-val="font-nunito">Nunito</button>
+        <button class="ctrl-chip" data-val="font-mono">Mono</button>
+      </div>
+    </div>
+
+    <div class="ctrl-group">
+      <div class="ctrl-group-title">Font Size</div>
+      <div class="ctrl-chips" id="ctrl-size">
+        <button class="ctrl-chip" data-val="size-13">13</button>
+        <button class="ctrl-chip" data-val="size-15">15</button>
+        <button class="ctrl-chip active" data-val="size-16">16</button>
+        <button class="ctrl-chip" data-val="size-18">18</button>
+        <button class="ctrl-chip" data-val="size-20">20</button>
+      </div>
+    </div>
+
+    <hr class="ctrl-divider">
+
+    <div class="ctrl-group">
+      <div class="ctrl-group-title">Line Height / Density</div>
+      <div class="ctrl-chips" id="ctrl-density">
+        <button class="ctrl-chip" data-val="density-compact">Compact</button>
+        <button class="ctrl-chip active" data-val="density-normal">Normal</button>
+        <button class="ctrl-chip" data-val="density-spacious">Spacious</button>
+      </div>
+    </div>
+
+    <div class="ctrl-group">
+      <div class="ctrl-group-title">Letter Spacing</div>
+      <div class="ctrl-chips" id="ctrl-ls">
+        <button class="ctrl-chip" data-val="ls-tight">Tight</button>
+        <button class="ctrl-chip active" data-val="ls-normal">Normal</button>
+        <button class="ctrl-chip" data-val="ls-wide">Wide</button>
+      </div>
+    </div>
+
+    <hr class="ctrl-divider">
+
+    <div class="ctrl-group">
+      <div class="ctrl-group-title">Border Radius</div>
+      <div class="ctrl-chips" id="ctrl-radius">
+        <button class="ctrl-chip" data-val="radius-sharp">Sharp</button>
+        <button class="ctrl-chip active" data-val="radius-normal">Normal</button>
+        <button class="ctrl-chip" data-val="radius-round">Round</button>
+      </div>
+    </div>
+
+    <div class="ctrl-group">
+      <div class="ctrl-group-title">Section Style</div>
+      <div class="ctrl-chips" id="ctrl-section">
+        <button class="ctrl-chip active" data-val="section-card">Card</button>
+        <button class="ctrl-chip" data-val="section-flat">Flat</button>
+        <button class="ctrl-chip" data-val="section-ruled">Ruled</button>
+        <button class="ctrl-chip" data-val="section-outlined">Outlined</button>
+        <button class="ctrl-chip" data-val="section-ghost">Ghost</button>
+      </div>
+    </div>
+
+    <hr class="ctrl-divider">
+    <button id="ctrl-reset" style="width:100%;padding:.32rem;background:none;border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text-muted);font-size:.76rem;cursor:pointer;font-family:inherit;transition:border-color .15s">Reset all to defaults</button>
+  </div>
+
+  <div class="site-body">
+    <aside class="sidebar"></aside>
+    <div class="sidebar-backdrop"></div>
+    <main class="content">
+      <div class="content-inner">
+        <div class="page-header">
+          <h1>Lorem Ipsum — Style Preview</h1>
+          <p>A typography and component playground. Use the <strong>Options</strong> panel (top-right) to switch themes, layouts, fonts, sizes, density, radius, and section styles live.</p>
+        </div>
+
+        <div class="sections-wrap">
+        <div class="doc-section">
+          <h2>Typography Scale</h2>
+
+          <div class="type-scale-row">
+            <span class="type-scale-label">h1 / 2rem</span>
+            <h1 style="margin:0;border:none;padding:0">Lorem ipsum dolor</h1>
+          </div>
+          <div class="type-scale-row">
+            <span class="type-scale-label">h2 / 1.4rem</span>
+            <h2 style="margin:0;border:none;padding:0">Consectetur adipiscing</h2>
+          </div>
+          <div class="type-scale-row">
+            <span class="type-scale-label">h3 / 1.1rem</span>
+            <h3 style="margin:0">Sed do eiusmod tempor</h3>
+          </div>
+          <div class="type-scale-row">
+            <span class="type-scale-label">h4 / 1rem</span>
+            <h4 style="margin:0">Ut labore et dolore magna</h4>
+          </div>
+          <div class="type-scale-row">
+            <span class="type-scale-label">body / 1rem</span>
+            <p style="margin:0">The quick brown fox jumps over the lazy dog. Sphinx of black quartz, judge my vow.</p>
+          </div>
+          <div class="type-scale-row">
+            <span class="type-scale-label">small / .875rem</span>
+            <p style="margin:0;font-size:.875rem;color:var(--text-muted)">Pack my box with five dozen liquor jugs. How vexingly quick daft zebras jump!</p>
+          </div>
+          <div class="type-scale-row">
+            <span class="type-scale-label">mono</span>
+            <code>const hello = "world";</code>
+          </div>
+        </div>
+
+        <div class="doc-section">
+          <h2>Body Copy</h2>
+          <p>Lorem ipsum dolor sit amet, <strong>consectetur adipiscing elit</strong>, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, <a href="#">quis nostrud exercitation</a> ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+          <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat <code>cupidatat</code> non proident, sunt in culpa qui <em>officia deserunt</em> mollit anim id est laborum.</p>
+
+          <h3>Unordered List</h3>
+          <ul>
+            <li><strong>Adipiscing</strong> — sed do eiusmod tempor incididunt ut labore</li>
+            <li>Ut enim ad minim veniam, quis nostrud exercitation</li>
+            <li>Duis aute irure dolor in reprehenderit in voluptate</li>
+            <li>Excepteur sint occaecat cupidatat non proident</li>
+          </ul>
+
+          <h3>Ordered List</h3>
+          <ol>
+            <li>Install the stylesheet via CDN or self-host</li>
+            <li>Link it inside your <code>&lt;head&gt;</code> tag</li>
+            <li>Apply the appropriate semantic classes</li>
+            <li>Customize the CSS variables as needed</li>
+          </ol>
+
+          <h3>Keyboard Shortcuts</h3>
+          <p>Press <kbd>Ctrl</kbd> + <kbd>K</kbd> to open the search, or <kbd>Escape</kbd> to dismiss it. Use <kbd>↑</kbd> <kbd>↓</kbd> to navigate results.</p>
+
+          <hr>
+
+          <h3>Blockquote</h3>
+          <blockquote style="border-left:4px solid var(--brand-primary);margin:1rem 0;padding:.5rem 1.25rem;color:var(--text-secondary);font-style:italic;">
+            "The art of writing is the art of discovering what you believe." — Gustave Flaubert
+          </blockquote>
+        </div>
+
+        <div class="doc-section">
+          <h2>Code &amp; Highlights</h2>
+
+          <h3>Inline Code</h3>
+          <p>Use the <code>renderAssets()</code> function with a <code>slug</code> argument to populate the asset grid. Pass <code>null</code> to skip grouping.</p>
+
+          <h3>Block Highlight</h3>
+          <div class="highlight">
+            <code>&lt;link rel="stylesheet" href="https://assets.kelpw.ing/style/ammonite.css"&gt;</code>
+          </div>
+          <div class="highlight">
+            <strong>With caption</strong>
+            Load the stylesheet and optional theme initialiser before your first render.
+          </div>
+
+          <h3>Preformatted</h3>
+          <pre><code class="language-js">Doc.init('css');
+
+const themes = ['ammonite', 'ocean', 'twilight', 'forest'];
+themes.forEach(t => console.log(`Theme: ${t}`));
+
+function greet(name) {
+  return `Hello, ${name}!`;
+}</code></pre>
+        </div>
+
+        <div class="doc-section">
+          <h2>Callouts</h2>
+          <div class="callout callout-tip">
+            <strong>Tip</strong>
+            <p>Use the custom theme builder to generate a unique palette from any accent and background colour combination.</p>
+          </div>
+          <div class="callout callout-note">
+            <strong>Note</strong>
+            <p>Stylesheets are served with <code>Access-Control-Allow-Origin: *</code> and can be fetched cross-origin from any domain.</p>
+          </div>
+          <div class="callout callout-warn">
+            <strong>Warning</strong>
+            <p>Linking to the CDN directly means you'll receive updates automatically — pin to a versioned file if you need stability.</p>
+          </div>
+          <div class="callout callout-danger">
+            <strong>Danger</strong>
+            <p>Do not use the <code>!important</code> override pattern inside shared component libraries — it breaks cascade inheritance.</p>
+          </div>
+        </div>
+
+        <div class="doc-section">
+          <h2>Buttons</h2>
+          <div class="btn-row">
+            <button class="btn btn-primary">Primary Action</button>
+            <button class="btn btn-secondary">Secondary</button>
+            <button class="btn btn-ghost">Ghost</button>
+            <button class="btn btn-danger">Danger</button>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary" style="font-size:.75rem;padding:.35rem .85rem">Small Primary</button>
+            <button class="btn btn-secondary" style="font-size:.75rem;padding:.35rem .85rem">Small Secondary</button>
+            <button class="btn btn-ghost" style="font-size:.75rem;padding:.35rem .85rem">Small Ghost</button>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary" disabled style="opacity:.4;cursor:not-allowed">Disabled</button>
+            <button class="btn btn-secondary" disabled style="opacity:.4;cursor:not-allowed">Disabled</button>
+          </div>
+        </div>
+
+        <div class="doc-section">
+          <h2>Badges &amp; Tags</h2>
+          <h3>Badges</h3>
+          <div class="badge-row">
+            <span class="badge badge-brand">Brand</span>
+            <span class="badge badge-muted">Muted</span>
+            <span class="badge badge-success">Success</span>
+            <span class="badge badge-warn">Warning</span>
+            <span class="badge badge-danger">Danger</span>
+            <span class="badge badge-info">Info</span>
+          </div>
+
+          <h3>Tags</h3>
+          <div class="tag-row">
+            <span class="tag">css</span>
+            <span class="tag">stylesheet</span>
+            <span class="tag">dark-mode</span>
+            <span class="tag">light-mode</span>
+            <span class="tag">typography</span>
+            <span class="tag">open-source</span>
+          </div>
+        </div>
+
+        <div class="doc-section">
+          <h2>Form Elements</h2>
+          <div class="form-group">
+            <label class="form-label" for="demo-text">Text Input</label>
+            <input class="form-input" id="demo-text" type="text" placeholder="e.g. Ammonite theme…">
+            <span class="form-hint">Accepts any plain text value.</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="demo-search">Search</label>
+            <input class="form-input" id="demo-search" type="search" placeholder="Search assets…">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="demo-select">Select</label>
+            <select class="form-input" id="demo-select" style="max-width:380px;cursor:pointer">
+              <option>Option one</option>
+              <option>Option two</option>
+              <option>Option three</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="demo-textarea">Textarea</label>
+            <textarea class="form-input" id="demo-textarea" rows="3" style="resize:vertical;max-width:380px" placeholder="Write something…"></textarea>
+          </div>
+          <div class="form-group" style="flex-direction:row;align-items:center;gap:.6rem">
+            <input type="checkbox" id="demo-cb" style="width:16px;height:16px;accent-color:var(--brand-primary);cursor:pointer">
+            <label class="form-label" for="demo-cb" style="margin:0;cursor:pointer">I agree to the terms and conditions</label>
+          </div>
+        </div>
+
+        <div class="doc-section">
+          <h2>Stat Cards</h2>
+          <div class="stat-grid">
+            <div class="stat-card">
+              <span class="stat-value">14</span>
+              <span class="stat-label">Themes</span>
+              <span class="stat-delta">↑ +5 new</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-value">822</span>
+              <span class="stat-label">CSS Lines</span>
+              <span class="stat-delta">per stylesheet</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-value">100%</span>
+              <span class="stat-label">Open Source</span>
+              <span class="stat-delta">MIT licensed</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-value">∞</span>
+              <span class="stat-label">Custom Themes</span>
+              <span class="stat-delta">via color picker</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="doc-section">
+          <h2>Progress Bars</h2>
+          <p style="margin-bottom:.4rem">Typography coverage</p>
+          <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:92%"></div></div>
+          <p style="margin:.75rem 0 .4rem">Component coverage</p>
+          <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:74%"></div></div>
+          <p style="margin:.75rem 0 .4rem">Theme completeness</p>
+          <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:100%"></div></div>
+          <p style="margin:.75rem 0 .4rem">Accessibility (WCAG AA)</p>
+          <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:58%;background:#f59e0b"></div></div>
+        </div>
+
+        <div class="doc-section">
+          <h2>Avatars &amp; Dividers</h2>
+          <div class="avatar-group">
+            <div class="avatar avatar-lg">KW</div>
+            <div class="avatar avatar-md" style="background:var(--bg-inline);color:var(--text-primary)">JD</div>
+            <div class="avatar avatar-sm" style="background:#ef4444;color:#fff">⚠</div>
+          </div>
+
+          <div class="divider-label">or continue with</div>
+
+          <p>Content below a labelled divider. Use dividers to separate logically distinct groups of controls or sections within the same panel.</p>
+        </div>
+
+        <div class="doc-section">
+          <h2>Colour Palette</h2>
+          <p>All colours are driven by CSS custom properties on <code>:root</code>. Swapping a theme re-defines these variables and every component updates automatically.</p>
+          <div class="palette-row" id="palette-preview"></div>
+          <div id="palette-labels"></div>
+        </div>
+
+        <div class="doc-section">
+          <h2>Table</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Theme</th>
+                  <th>Accent</th>
+                  <th>Background</th>
+                  <th>Mode</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Ammonite</td><td><code>#76ff8d</code></td><td><code>#3d4c37</code></td><td>Dark</td></tr>
+                <tr><td>Ocean</td><td><code>#7eb8ff</code></td><td><code>#1e2d3d</code></td><td>Dark</td></tr>
+                <tr><td>Twilight</td><td><code>#c084fc</code></td><td><code>#2d1f3d</code></td><td>Dark</td></tr>
+                <tr><td>Ember</td><td><code>#ff8c42</code></td><td><code>#3d2a1e</code></td><td>Dark</td></tr>
+                <tr><td>Rose</td><td><code>#ff7eb3</code></td><td><code>#3d1f2d</code></td><td>Dark</td></tr>
+                <tr><td>Slate</td><td><code>#94a3b8</code></td><td><code>#1e2533</code></td><td>Dark</td></tr>
+                <tr><td>Midnight</td><td><code>#60a5fa</code></td><td><code>#0a0e1a</code></td><td>Dark</td></tr>
+                <tr><td>Dawn</td><td><code>#2d6a4f</code></td><td><code>#f5f0e8</code></td><td>Light</td></tr>
+                <tr><td>Paper</td><td><code>#7c3aed</code></td><td><code>#fafaf9</code></td><td>Light</td></tr>
+                <tr><td>Forest</td><td><code>#34d399</code></td><td><code>#0d1f15</code></td><td>Dark</td></tr>
+                <tr><td>Arctic</td><td><code>#0ea5e9</code></td><td><code>#f0f8ff</code></td><td>Light</td></tr>
+                <tr><td>Copper</td><td><code>#f59e0b</code></td><td><code>#1c1407</code></td><td>Dark</td></tr>
+                <tr><td>Void</td><td><code>#e879f9</code></td><td><code>#050507</code></td><td>Dark</td></tr>
+                <tr><td>Sakura</td><td><code>#e11d7a</code></td><td><code>#fff5f9</code></td><td>Light</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var html   = document.documentElement;
+      var body   = document.body;
+      var css    = document.getElementById('theme-css');
+      var sel    = document.getElementById('theme-select');
+      var toggle = document.getElementById('ctrl-toggle');
+      var panel  = document.getElementById('ctrl-panel');
+      var backdrop = document.getElementById('ctrl-backdrop');
+      var resetBtn = document.getElementById('ctrl-reset');
+
+      var DEFAULTS = {
+        theme:   'ammonite',
+        layout:  'layout-default',
+        font:    'font-system',
+        size:    'size-16',
+        density: 'density-normal',
+        ls:      'ls-normal',
+        radius:  'radius-normal',
+        section: 'section-card',
+      };
+
+      function load(key) {
+        try { return JSON.parse(localStorage.getItem('lorem2-' + key)); } catch(e) { return null; }
+      }
+      function save(key, val) {
+        try { localStorage.setItem('lorem2-' + key, JSON.stringify(val)); } catch(e) {}
+      }
+
+      var CLASS_GROUPS = {
+        layout:  ['layout-default','layout-narrow','layout-wide','layout-full','layout-twocol'],
+        font:    ['font-system','font-inter','font-serif','font-nunito','font-mono'],
+        size:    ['size-13','size-15','size-16','size-18','size-20'],
+        density: ['density-compact','density-normal','density-spacious'],
+        ls:      ['ls-tight','ls-normal','ls-wide'],
+        radius:  ['radius-sharp','radius-normal','radius-round'],
+        section: ['section-card','section-flat','section-ruled','section-outlined','section-ghost'],
+      };
+
+      function applyClass(group, val) {
+        CLASS_GROUPS[group].forEach(function(c) { html.classList.remove(c); });
+        html.classList.add(val);
+      }
+
+      Object.keys(CLASS_GROUPS).forEach(function(group) {
+        var container = document.getElementById('ctrl-' + group);
+        if (!container) return;
+        var chips = container.querySelectorAll('.ctrl-chip');
+        chips.forEach(function(chip) {
+          chip.addEventListener('click', function() {
+            var val = chip.getAttribute('data-val');
+            chips.forEach(function(c) { c.classList.remove('active'); });
+            chip.classList.add('active');
+            applyClass(group, val);
+            save(group, val);
+          });
+        });
+      });
+
+      sel.addEventListener('change', function() {
+        var v = sel.value;
+        css.href = v + '.css';
+        save('theme', v);
+        setTimeout(function() { renderPalette(); }, 80);
+      });
+
+      toggle.addEventListener('click', function(e) {
+        e.stopPropagation();
+        var open = panel.classList.toggle('open');
+        backdrop.classList.toggle('open', open);
+        toggle.classList.toggle('open', open);
+        body.classList.toggle('panel-open', open);
+      });
+      backdrop.addEventListener('click', closePanel);
+      document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closePanel(); });
+      function closePanel() {
+        panel.classList.remove('open');
+        backdrop.classList.remove('open');
+        toggle.classList.remove('open');
+        body.classList.remove('panel-open');
+      }
+
+      resetBtn.addEventListener('click', function() {
+        Object.keys(DEFAULTS).forEach(function(k) {
+          save(k, DEFAULTS[k]);
+        });
+        applyAll(DEFAULTS);
+        setTimeout(function() { renderPalette(); }, 80);
+      });
+
+      function applyAll(settings) {
+        // theme
+        css.href = settings.theme + '.css';
+        sel.value = settings.theme;
+
+        // classes
+        ['layout','font','size','density','ls','radius','section'].forEach(function(group) {
+          applyClass(group, settings[group]);
+          // update chip active state
+          var container = document.getElementById('ctrl-' + group);
+          if (!container) return;
+          container.querySelectorAll('.ctrl-chip').forEach(function(chip) {
+            chip.classList.toggle('active', chip.getAttribute('data-val') === settings[group]);
+          });
+        });
+      }
+
+      var settings = {};
+      Object.keys(DEFAULTS).forEach(function(k) {
+        settings[k] = load(k) || DEFAULTS[k];
+      });
+      applyAll(settings);
+      setTimeout(function() { renderPalette(); }, 100);
+
+      var VARS = [
+        '--brand-primary','--bg-page','--bg-surface','--bg-inline',
+        '--bg-tip','--bg-note','--bg-warn','--bg-danger',
+        '--text-primary','--text-muted','--border',
+      ];
+
+      function renderPalette() {
+        var root   = document.documentElement;
+        var row    = document.getElementById('palette-preview');
+        var labels = document.getElementById('palette-labels');
+        if (!row || !labels) return;
+        row.innerHTML = '';
+        labels.innerHTML = '';
+        VARS.forEach(function(v) {
+          var val = getComputedStyle(root).getPropertyValue(v).trim();
+          var swatch = document.createElement('div');
+          swatch.className = 'palette-swatch';
+          swatch.style.background = val;
+          swatch.title = v + '\n' + val;
+          row.appendChild(swatch);
+
+          var lbl = document.createElement('div');
+          lbl.className = 'color-chip';
+          lbl.innerHTML =
+            '<span class="color-chip-dot" style="background:' + val + '"></span>' +
+            '<span>' + v + ' &nbsp;<strong style="color:var(--text-primary)">' + val + '</strong></span>';
+          labels.appendChild(lbl);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

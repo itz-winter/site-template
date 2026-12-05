@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#202020" />
+    <title>Asset Browser</title>
+    <link rel="stylesheet" href="site.css" />
+    <link rel="stylesheet" href="browse.css" />
+    <link rel="icon" href="root/.internal/favicon.png" />
+    <script src="browse.js" defer></script>
+    <style>
+        .button {
+            transition: none !important;
+            padding: 0 !important;
+        }
+    </style>
+</head>
+<body class="browse-page">
+    <div class="explorer-shell" id="asset-browser" aria-busy="true">
+        <div class="explorer-toolbar" aria-label="Browse controls">
+            <div class="navigation-buttons">
+                <button class="explorer-button" id="back-button" type="button" aria-label="Go back" title="Go back" disabled>
+                    <span aria-hidden="true">←</span>
+                </button>
+                <button class="explorer-button" id="forward-button" type="button" aria-label="Go forward" title="Go forward" disabled>
+                    <span aria-hidden="true">→</span>
+                </button>
+                <button class="explorer-button" id="up-button" type="button" aria-label="Go up one folder" title="Go up one folder" disabled>
+                    <span aria-hidden="true">↑</span>
+                </button>
+                <button class="explorer-button" id="refresh-button" type="button" aria-label="Refresh file list" title="Refresh file list">
+                    <span aria-hidden="true">↻</span>
+                </button>
+            </div>
+
+            <nav class="address-bar" id="breadcrumbs" aria-label="Current folder"></nav>
+
+            <label class="explorer-search">
+                <span aria-hidden="true">⌕</span>
+                <input id="asset-search" type="search" placeholder="Search this folder" autocomplete="off" aria-label="Search this folder" />
+            </label>
+        </div>
+
+        <main class="explorer-layout">
+            <aside class="tree-pane" aria-label="Asset folders">
+                <div class="pane-heading">Folders</div>
+                <ul class="folder-tree" id="folder-tree" role="tree" aria-label="Folders under root"></ul>
+            </aside>
+
+            <section class="file-pane" aria-label="Folder contents">
+                <div class="file-pane-heading">
+                    <div>
+                        <h1 id="folder-title">root</h1>
+                        <p id="folder-description">Files and folders in the site asset directory</p>
+                    </div>
+                    <button class="retry-button" id="retry-button" type="button" hidden>Try again</button>
+                </div>
+
+                <div class="file-list-scroll">
+                    <table class="file-list" aria-label="Assets in the selected folder">
+                        <thead>
+                            <tr>
+                                <th scope="col" class="name-column">Name</th>
+                                <th scope="col" class="type-column">Type</th>
+                                <th scope="col" class="size-column">Size</th>
+                                <th scope="col" class="asset-action-column" id="asset-action-heading" hidden>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="file-list-body">
+                            <tr><td colspan="3" class="list-message">Loading assets…</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <footer class="explorer-status" id="explorer-status" aria-live="polite">Loading file list…</footer>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

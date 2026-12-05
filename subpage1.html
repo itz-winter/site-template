@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<meta name="description" content="Subpage 1" />
+    <meta property="og:title" content="Subpage 1" />
+    <meta property="og:description" content="Subpage 1" />
+    <meta property="og:type" content="website" />
+    <title>Subpage 1</title>
+    <link rel="stylesheet" href="site.css" />
+    <link rel="icon" href="root/.internal/favicon.png" />
+    <script src="index.js" defer></script>
+</head>
+<style>   
+    .social-icon {
+        width: 1.25rem;
+        height: 1.25rem;
+        display: inline-block;
+        object-fit: contain;
+    }
+
+    .d-social-icon {
+        width: 2.25rem;
+        height: 2.25rem;
+        display: inline-block;
+        object-fit: contain;
+    }
+
+    .page-doll {
+        position: fixed;
+        bottom: -1rem;
+        right: 0;
+        z-index: 100;
+        width: 20rem;
+        height: 20rem;
+    }
+
+    .page-doll img {
+        width: auto;
+        height: 20rem;
+        transform: scale(1) rotate(0deg);
+        transition:
+            transform 0.8s ease,
+            rotate 1.6s ease;
+    }
+
+    .page-doll img:hover {
+        transform: scale(1.4) rotate(5deg);
+        transition:
+            transform 0.4s ease,
+            rotate 0.8s ease;
+        cursor: pointer;
+        filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+    }
+
+    .page-doll img:active {
+        transform: scale(1.4) rotate(-2deg);
+        transition:
+            transform 0.4s ease,
+            rotate 0.8s ease;
+    }
+
+    .speechbubble {
+        position: fixed;
+        bottom: 25rem;
+        right: 5rem;
+        background: #767fff4b;
+        border: 2px solid #794fedaf;
+        border-radius: 10px;
+        padding: 10px;
+        max-width: 12rem;
+        display: none;
+        z-index: 110;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .speechbubble-content {
+        font-size: 1rem;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        display: flex;
+    }
+
+    .row {
+        display: flex;
+        gap: 1rem;
+    }
+
+    .row button {
+        flex: 1;
+        white-space: nowrap;
+        padding: 0.5rem;
+    }
+
+    .box:not(.pseudo-fullscreen) .row button {
+        max-height: 1.5rem;
+    }
+
+    .column {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        align-self: flex-start;
+    }
+
+    .box {
+        display: flex;
+        gap: 1rem;
+        flex-direction: row;
+    }
+
+    button {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        /*padding: 0.4rem 0.9rem;*/
+        padding: 0.5rem 1.2rem;
+        font-size: 1.1rem;
+        font-family: inherit;
+        font-weight: 500;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        background: var(--bg-surface);
+        color: var(--text-primary);
+        cursor: pointer;
+        transition:
+            background 0.15s,
+            border-color 0.15s,
+            color 0.15s,
+            scale 0.75s;
+        /*margin: 2rem 0 2rem 0;*/
+        margin: 0.5rem 0 0.5rem 0;
+    }
+
+    button:hover {
+        background: var(--bg-inline);
+        border-color: var(--brand-primary);
+        color: var(--brand-primary);
+        scale: 1.15;
+    }
+
+    .site-header a:not(.site-logo) {
+        font-size: 0.875rem;
+        color: var(--text-secondary);
+        text-decoration: none;
+        padding: 0.25rem 0.5rem;
+        border-radius: var(--radius-sm);
+        transition:
+            color 0.12s,
+            background 0.12s;
+    }
+
+    .site-header a:not(.site-logo):hover {
+        color: var(--brand-primary);
+        background: var(--brand-light);
+        text-decoration: none;
+    }
+
+    .card-description {
+        font-size: 0.875rem;
+        color: var(--text-secondary);
+        margin: 0;
+        line-height: 1.55;
+    }
+
+    input[type="text"] {
+        background: var(--bg-inline);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        color: var(--text-primary);
+        font-size: 0.875rem;
+        padding: 0.4rem 0.75rem;
+        font-family: inherit;
+        outline: none;
+        transition: border-color 0.15s;
+    }
+
+    input[type="text"]:focus {
+        border-color: var(--brand-primary);
+    }
+
+    .site-footer-custom {
+        position: relative;
+        bottom: 0;
+        width: 100%;
+        color: var(--text-muted);
+        text-align: center;
+        padding: 10px 0;
+        font-family: inherit;
+        border-top: 1px solid var(--border);
+        margin-top: 3rem;
+    }
+
+    .site-footer-custom p {
+        margin: 0;
+        font-size: 14px;
+        opacity: 0.7;
+    }
+
+    .site-footer-custom small p {
+        font-size: 10px;
+        opacity: 0.5;
+    }
+
+    .site-footer-custom a {
+        color: var(--text-muted);
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+    }
+
+    .site-footer-custom a:hover {
+        color: var(--text-link);
+    }
+
+    .site-footer-custom a img {
+        width: 16px;
+        height: 16px;
+        filter: hue-rotate(255deg) saturate(200%) brightness(150%);
+    }
+
+    .pattern img {
+        pointer-events: none;
+        user-select: none;
+        opacity: 0.2;
+        max-width: 50vw;
+        max-height: 50vh;
+        position: fixed;
+        transform: translate(0%,0%);
+        z-index: -10000;
+        mask-image: radial-gradient(black 40%, transparent 80%);
+    }
+
+    @media (max-width: 650px) {
+        .site-header {
+            gap: 0.3rem;
+            padding: 0 0.55rem;
+        }
+
+        .site-logo {
+            font-size: 0.95rem;
+        }
+
+        .site-header a:not(.site-logo) {
+            font-size: 0.75rem;
+            padding: 0.2rem 0.25rem;
+            white-space: nowrap;
+        }
+    }
+
+    @media (max-width: 420px) {
+        .site-header a[href="#friends"] {
+            display: none;
+        }
+    }
+
+    @media (max-width: 340px) {
+        .site-header a[href="./browse.html"] {
+            display: none;
+        }
+    }
+</style>
+<div class="pattern">
+    <img src="./root/.internal/pattern/bottom-right.png" alt="" aria-hidden="true"
+        style="bottom: 0; right: 0;">
+    <img src="./root/.internal/pattern/top-left.png" alt="" aria-hidden="true"
+        style="top: 0; left: 0;">
+    <img src="./root/.internal/pattern/bottom-left.png" alt="" aria-hidden="true"
+        style="bottom:0; left:0;">
+    <img src="./root/.internal/pattern/top-right.png" alt="" aria-hidden="true"
+        style="top: 0; right: 0; ">
+</div>
+<body>
+    <header class="site-header">
+        <a class="site-logo" href="/">Template Site</a>
+        <a href="/#section1">Section 1</a>
+        <a href="/#section2">Section 2</a>
+        <a href="/subpage1.html" aria-current="page">Subpage 1</a>
+        <div class="site-header-spacer"></div>
+    </header>
+    <div class="site-body">
+        <main class="content" style="padding-top:0; padding-left:0; padding-right:0;">
+            <div class="hero">
+                <h1>Subpage 1</h1>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+            </div>
+        </main>
+    </div>
+    <footer class="site-footer-custom">
+        <img src="./root/.internal/signature_supertiny.png" alt="Signature" style="
+					width: 5lh;
+					height: auto;
+					margin-bottom: 0.5rem;
+					align-self: center;
+                    filter: brightness(0)
+				" />
+        <p>&copy; <span id="currentYear"></span> Your Name</p>
+        <p>
+            <a href="https://example.com/discord" target="_blank">
+                <img src="root/.internal/icons/discord.svg" alt="Discord" /><span>Discord</span>
+            </a>
+            &nbsp;|&nbsp;
+            <a href="https://example.com/github" target="_blank">
+                <img src="root/.internal/icons/github.svg" alt="GitHub" /><span>GitHub</span>
+            </a>
+            &nbsp;|&nbsp;
+            <a href="https://example.com/youtube" target="_blank">
+                <img src="root/.internal/icons/youtube.svg" alt="YouTube" /><span>YouTube</span>
+            </a>
+        </p>
+        <small>
+            <p>Last updated <span id="lastUpdated"></span></p>
+        </small>
+    </footer>
+
+    <script>
+        document.getElementById("currentYear").textContent =
+            new Date().getFullYear();
+        document.getElementById("lastUpdated").textContent = (() => {
+            let moddate = document.lastModified;
+            let m = new Date(moddate).getMonth();
+            let d = new Date(moddate).getDate();
+            let y = new Date(moddate).getFullYear();
+            let h = new Date(moddate).getHours();
+            let min = new Date(moddate).getMinutes();
+            let s = new Date(moddate).getSeconds();
+            return (
+                (d < 10 ? "0" + d : d) +
+                "/" +
+                (m + 1 < 10 ? "0" + (m + 1) : m + 1) +
+                "/" +
+                y +
+                " @ " +
+                (h < 10 ? "0" + h : h) +
+                ":" +
+                (min < 10 ? "0" + min : min) +
+                ":" +
+                (s < 10 ? "0" + s : s) +
+                " YourLocalTimeZone"
+            );
+        })();
+    </script>
+</body>
+</html>

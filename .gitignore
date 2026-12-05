@@ -1,0 +1,5 @@
+.test
+.vscode
+.dev.vars
+.dev.vars.*
+.wrangler
